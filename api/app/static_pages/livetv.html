@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aphrodite – Live-TV</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+body{margin:0 auto;max-width:1200px;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:1.4rem;margin:0 auto 0 0}
+button,select,input{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid #8886}
+button{cursor:pointer}
+#status{min-height:1.4em;white-space:pre-line}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{border:1px solid #8886;border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start}
+.logo{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#394150;color:#fff}
+.logo img{max-width:100%;max-height:100%}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row select{flex:1;min-width:0}
+label.name{font-weight:600;display:flex;gap:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Live-TV-Logos</h1>
+  <a href="/">Zurück zu Aphrodite</a>
+  <input id="search" type="search" placeholder="Sender suchen">
+  <button id="all">Sichtbare auswählen</button>
+  <button id="apply">Badges auf Auswahl anwenden</button>
+  <button id="reapply">Neu anwenden</button>
+</header>
+<p>„Neu anwenden“ setzt die Badges wieder, wenn Jellyfin Logos ersetzt hat.</p>
+<p id="status" role="status"></p>
+<div id="grid"></div>
+<script>
+"use strict";
+const QUALITIES = ["SD", "SD PAL", "HD", "FHD", "UHD"];
+const LANGUAGES = ["DE", "EN", "FR", "IT", "ES", "TR", "PL", "NL", "RU", "AR"];
+const API = "/api/v1/livetv";
+const $ = id => document.getElementById(id);
+const selected = new Set();
+let channels = [];
+let version = Date.now();
+
+async function call(path, options) {
+  const response = await fetch(API + path, options);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.detail || "HTTP " + response.status);
+  return body;
+}
+
+function el(tag, props, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function choice(channel, key, values, detected) {
+  const select = el("select", {title: key === "quality" ? "Qualität" : "Sprache"},
+    el("option", {value: "auto"}, "Auto (" + (detected || "–") + ")"),
+    el("option", {value: ""}, "Kein Badge"));
+  const current = channel[key];
+  const list = current && !values.includes(current) ? values.concat(current) : values;
+  list.forEach(v => select.append(el("option", {value: v}, v)));
+  select.value = current === null ? "auto" : current;
+  select.onchange = () => run("Speichern", async () => {
+    channel[key] = select.value === "auto" ? null : select.value;
+    await call("/channels/" + channel.id + "/badges", {method: "PUT",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({quality: channel.quality, language: channel.language})});
+    return "Gespeichert. Mit „Anwenden“ aufs Logo übertragen.";
+  }, false);
+  return select;
+}
+
+function card(channel) {
+  const image = el("img", {alt: "", loading: "lazy",
+    src: API + "/channels/" + channel.id + "/image?v=" + version});
+  image.onerror = () => image.replaceWith("Kein Logo");
+  const box = el("input", {type: "checkbox", checked: selected.has(channel.id)});
+  box.onchange = () => box.checked ? selected.add(channel.id) : selected.delete(channel.id);
+  const file = el("input", {type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", hidden: true});
+  file.onchange = () => file.files[0] && run("Hochladen", async () => {
+    await call("/channels/" + channel.id + "/logo", {method: "POST", body: file.files[0]});
+    return "Neues Logo für " + channel.name + " gespeichert.";
+  });
+  return el("div", {className: "card"},
+    el("div", {className: "logo"}, image),
+    el("label", {className: "name"}, box, channel.name),
+    el("div", {className: "row"},
+      choice(channel, "quality", QUALITIES, channel.detected_quality),
+      choice(channel, "language", LANGUAGES, channel.detected_language)),
+    el("div", {className: "row"},
+      el("button", {onclick: () => run("Anwenden", async () => {
+        await call("/channels/" + channel.id + "/apply", {method: "POST"});
+        return "Badges für " + channel.name + " gesetzt.";
+      })}, "Anwenden"),
+      el("button", {onclick: () => file.click()}, "Logo ersetzen"),
+      el("button", {disabled: !channel.has_original, onclick: () => run("Wiederherstellen", async () => {
+        await call("/channels/" + channel.id + "/restore", {method: "POST"});
+        return "Original für " + channel.name + " wiederhergestellt.";
+      })}, "Original"),
+      file));
+}
+
+function visible() {
+  const term = $("search").value.toLowerCase();
+  return channels.filter(c => c.name.toLowerCase().includes(term));
+}
+
+function draw() { $("grid").replaceChildren(...visible().map(card)); }
+
+async function load() { channels = await call("/channels"); version = Date.now(); draw(); }
+
+let busy = false;
+async function run(label, action, reload = true) {
+  if (busy) return;
+  busy = true;
+  document.querySelectorAll("header button").forEach(b => b.disabled = true);
+  $("status").textContent = label + " …";
+  try {
+    const message = await action();
+    if (reload) await load();
+    $("status").textContent = message || "";
+  } catch (error) {
+    $("status").textContent = "Fehler: " + error.message;
+  } finally {
+    busy = false;
+    document.querySelectorAll("header button").forEach(b => b.disabled = false);
+  }
+}
+
+$("search").oninput = draw;
+$("all").onclick = () => { visible().forEach(c => selected.add(c.id)); draw(); };
+$("apply").onclick = () => run("Anwenden", async () => {
+  if (!selected.size) return "Keine Sender ausgewählt.";
+  let done = 0;
+  const failed = [];
+  for (const id of selected) {
+    const name = (channels.find(c => c.id === id) || {}).name || id;
+    $("status").textContent = "Wende an: " + name;
+    try { await call("/channels/" + id + "/apply", {method: "POST"}); done++; }
+    catch (error) { failed.push(name + ": " + error.message); }
+  }
+  selected.clear();
+  return [done + " Sender bearbeitet."].concat(failed).join("\n");
+});
+$("reapply").onclick = () => run("Neu anwenden", async () => {
+  const r = await call("/reapply", {method: "POST"});
+  return [r.reapplied + " neu gesetzt, " + r.unchanged + " unverändert."]
+    .concat(r.failed.map(f => f.name + ": " + f.error)).join("\n");
+});
+run("Lade Sender", async () => "");
+</script>
+</body>
+</html>
