@@ -98,3 +98,8 @@ Built with:
 ## License
 
 MIT License - see [LICENSE.md](LICENSE.md) for details.
+## Live TV logos
+
+Open `http://<host>:8000/live-tv` to manage channel logos and add quality and language badges.
+Quality comes from the channel's resolution and language from its original language (Jellyfin
+metadata editor). After a guide refresh Jellyfin may restore its own logos; press "Neu anwenden".
