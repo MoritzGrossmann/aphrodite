@@ -44,7 +44,7 @@ docker buildx build \
 ## Platform-Specific Deployment
 
 ### ARM64 Devices
-- **Apple Silicon Macs**: `docker run -p 8000:8000 ghcr.io/jackkerouac/aphrodite:latest`
+- **Apple Silicon Macs**: `docker run -p 8000:8000 ghcr.io/moritzgrossmann/aphrodite:jf12`
 - **Raspberry Pi 4+**: Same command (requires 64-bit OS)
 - **AWS Graviton**: Deploy normally with docker-compose
 

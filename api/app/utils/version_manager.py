@@ -16,7 +16,7 @@ class VersionManager:
     """Manages application versioning and GitHub release checking."""
     
     def __init__(self):
-        self.github_repo = "jackkerouac/aphrodite"
+        self.github_repo = "MoritzGrossmann/aphrodite"
         self.github_api_url = f"https://api.github.com/repos/{self.github_repo}/releases/latest"
         self.current_version = self._get_current_version()
     

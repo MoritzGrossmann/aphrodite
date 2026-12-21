@@ -94,7 +94,7 @@ export function Sidebar() {
           <div className="flex gap-3 items-center">
             <ThemeSwitcher />
             <a 
-              href="https://github.com/jackkerouac/aphrodite" 
+              href="https://github.com/MoritzGrossmann/aphrodite" 
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:opacity-80 transition-opacity"

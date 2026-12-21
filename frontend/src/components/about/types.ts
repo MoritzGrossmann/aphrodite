@@ -90,13 +90,13 @@ export const defaultLinks: LinkItem[] = [
   {
     title: 'Website',
     description: 'Project homepage',
-    url: 'https://github.com/jackkerouac/aphrodite',
+    url: 'https://github.com/MoritzGrossmann/aphrodite',
     icon: 'website'
   },
   {
     title: 'Source Code',
     description: 'GitHub repository',
-    url: 'https://github.com/jackkerouac/aphrodite',
+    url: 'https://github.com/MoritzGrossmann/aphrodite',
     icon: 'github'
   }
 ];

@@ -11,8 +11,8 @@ Create a directory for Aphrodite and download the configuration files.
 mkdir aphrodite && cd aphrodite
 
 # Download the Docker Compose file and an example environment file
-curl -L https://github.com/jackkerouac/aphrodite/releases/latest/download/docker-compose.yml -o docker-compose.yml
-curl -L https://github.com/jackkerouac/aphrodite/releases/latest/download/default.env.example -o .env
+curl -L https://raw.githubusercontent.com/MoritzGrossmann/aphrodite/main/docker-compose.yml -o docker-compose.yml
+curl -L https://raw.githubusercontent.com/MoritzGrossmann/aphrodite/main/.env.example -o .env
 ```
 
 **2. Configure your environment:**

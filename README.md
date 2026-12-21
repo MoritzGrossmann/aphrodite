@@ -4,9 +4,9 @@
 
 **Transform your movie and TV show posters with intelligent badge overlays** 🎭
 
-[![License](https://img.shields.io/github/license/jackkerouac/aphrodite)](LICENSE.md)
-[![GitHub Release](https://img.shields.io/github/v/release/jackkerouac/aphrodite)](https://github.com/jackkerouac/aphrodite/releases)
-[![Production Ready](https://img.shields.io/badge/status-production%20ready-green.svg)](https://github.com/jackkerouac/aphrodite/releases/tag/v4.0.0)
+[![License](https://img.shields.io/github/license/MoritzGrossmann/aphrodite)](LICENSE.md)
+[![GitHub Release](https://img.shields.io/github/v/release/MoritzGrossmann/aphrodite)](https://github.com/MoritzGrossmann/aphrodite/releases)
+[![Production Ready](https://img.shields.io/badge/status-production%20ready-green.svg)](https://github.com/MoritzGrossmann/aphrodite/releases)
 
 
 Aphrodite is a service that automatically enhances your media posters by adding badges for audio formats, video resolution, awards, and review scores. It is designed to work with media servers like Jellyfin and Plex.
@@ -14,9 +14,9 @@ Aphrodite is a service that automatically enhances your media posters by adding 
 </div>
 
 <div align="center">
-<img src="https://github.com/jackkerouac/aphrodite/blob/main/example01.png" alt="Example 1" width="400"/>
+<img src="https://github.com/MoritzGrossmann/aphrodite/blob/main/example01.png" alt="Example 1" width="400"/>
 <br />
-<img src="https://github.com/jackkerouac/aphrodite/blob/main/example02.png" alt="Example 2" width="400"/>
+<img src="https://github.com/MoritzGrossmann/aphrodite/blob/main/example02.png" alt="Example 2" width="400"/>
 </div>
 
 ## Quick Start with Docker
@@ -32,8 +32,8 @@ Create a directory for Aphrodite and download the configuration files.
 mkdir aphrodite && cd aphrodite
 
 # Download the Docker Compose file and an example environment file
-curl -L https://github.com/jackkerouac/aphrodite/releases/latest/download/docker-compose.yml -o docker-compose.yml
-curl -L https://github.com/jackkerouac/aphrodite/releases/latest/download/default.env.example -o .env
+curl -L https://raw.githubusercontent.com/MoritzGrossmann/aphrodite/main/docker-compose.yml -o docker-compose.yml
+curl -L https://raw.githubusercontent.com/MoritzGrossmann/aphrodite/main/.env.example -o .env
 ```
 
 **2. Configure your environment:**
