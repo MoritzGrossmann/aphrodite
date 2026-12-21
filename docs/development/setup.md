@@ -7,7 +7,7 @@ This guide covers everything you need to know to set up Aphrodite for local deve
 The fastest way to get started:
 
 ```bash
-git clone https://github.com/jackkerouac/aphrodite.git
+git clone https://github.com/MoritzGrossmann/aphrodite.git
 cd aphrodite
 ./scripts/dev-setup.sh
 ```

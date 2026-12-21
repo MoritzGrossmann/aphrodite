@@ -174,9 +174,9 @@ class JellyfinService:
         # This prevents "Event loop is closed" errors in worker environment
         # and avoids session conflicts during batch processing
         timeout = aiohttp.ClientTimeout(total=30)
-        # Use X-Emby-Token header like v1, not URL parameters
+        # Jellyfin 12+ only accepts the Authorization header by default
         headers = {
-            "X-Emby-Token": self.api_key,
+            "Authorization": f'MediaBrowser Token="{self.api_key}"',
             "Content-Type": "application/json"
         }
         return aiohttp.ClientSession(timeout=timeout, headers=headers)
@@ -635,7 +635,7 @@ class JellyfinService:
             
             # Headers for Base64 upload (v1 method)
             headers = {
-                "X-Emby-Token": self.api_key,
+                "Authorization": f'MediaBrowser Token="{self.api_key}"',
                 "Content-Type": content_type
             }
             
@@ -818,7 +818,7 @@ class JellyfinService:
         """Verify that the uploaded image is retrievable (v1 method)"""
         try:
             url = urljoin(self.base_url, f"/Items/{item_id}/Images/Primary")
-            headers = {"X-Emby-Token": self.api_key}
+            headers = {"Authorization": f'MediaBrowser Token="{self.api_key}"'}
             
             session = await self._get_session()
             try:

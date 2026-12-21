@@ -9,7 +9,7 @@ Get up and running in under 5 minutes:
 ### For Windows/PowerShell Users (VS Code)
 ```powershell
 # 1. Clone the repository
-git clone https://github.com/jackkerouac/aphrodite.git
+git clone https://github.com/MoritzGrossmann/aphrodite.git
 cd aphrodite
 
 # 2. Run development setup script
@@ -27,7 +27,7 @@ docker-compose -f docker-compose.dev.yml up -d
 ### For Linux/macOS Users
 ```bash
 # 1. Clone the repository
-git clone https://github.com/jackkerouac/aphrodite.git
+git clone https://github.com/MoritzGrossmann/aphrodite.git
 cd aphrodite
 
 # 2. Make scripts executable and run setup

@@ -285,7 +285,7 @@ async def test_jellyfin_connection(request: JellyfinTestRequest):
         # Prepare the test URL
         test_url = f"{request.url.rstrip('/')}/System/Info"
         headers = {
-            "X-Emby-Token": request.api_key,
+            "Authorization": f'MediaBrowser Token="{request.api_key}"',
             "Content-Type": "application/json"
         }
         

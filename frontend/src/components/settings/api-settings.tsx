@@ -597,7 +597,7 @@ export function ApiSettings() {
               />
               <p className="text-xs text-muted-foreground">
                 <a 
-                  href="https://github.com/jackkerouac/aphrodite/blob/main/docs/SETUP.md" 
+                  href="https://github.com/MoritzGrossmann/aphrodite/blob/main/docs/SETUP.md" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:text-blue-800 underline"

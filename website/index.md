@@ -5,24 +5,24 @@
 
 ---
 
-[![License](https://img.shields.io/github/license/jackkerouac/aphrodite)](LICENSE.md)
-[![GitHub Release](https://img.shields.io/github/v/release/jackkerouac/aphrodite)](https://github.com/jackkerouac/aphrodite/releases)
-[![Production Ready](https://img.shields.io/badge/status-production%20ready-green.svg)](https://github.com/jackkerouac/aphrodite/releases/tag/v4.0.0)
+[![License](https://img.shields.io/github/license/MoritzGrossmann/aphrodite)](LICENSE.md)
+[![GitHub Release](https://img.shields.io/github/v/release/MoritzGrossmann/aphrodite)](https://github.com/MoritzGrossmann/aphrodite/releases)
+[![Production Ready](https://img.shields.io/badge/status-production%20ready-green.svg)](https://github.com/MoritzGrossmann/aphrodite/releases)
 
 ## Welcome to Aphrodite
 
 Aphrodite is a sophisticated media management platform designed to streamline your digital content workflow. Built with modern web technologies, it provides comprehensive tools for managing, processing, and organizing your media libraries with intelligent automation and beautiful visual interfaces.
 
-- [Installation and Setup](https://github.com/jackkerouac/aphrodite/blob/main/website/installation.md)
-- [Dashboard](https://github.com/jackkerouac/aphrodite/blob/main/website/dashboard.md)
-- [Analytics](https://github.com/jackkerouac/aphrodite/blob/main/website/analytics.md)
-- [Poster Manager](https://github.com/jackkerouac/aphrodite/blob/main/website/postermanager.md)
-- [Schedules](https://github.com/jackkerouac/aphrodite/blob/main/website/schedules.md)
-- [Preview](https://github.com/jackkerouac/aphrodite/blob/main/website/preview.md)
-- [Maintenance](https://github.com/jackkerouac/aphrodite/blob/main/website/maintenance.md)
-- [Settings](https://github.com/jackkerouac/aphrodite/blob/main/website/settings.md)
-- [Diagnostics](https://github.com/jackkerouac/aphrodite/blob/main/website/diagnostics.md)
-- [About](https://github.com/jackkerouac/aphrodite/blob/main/website/about.md)
+- [Installation and Setup](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/installation.md)
+- [Dashboard](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/dashboard.md)
+- [Analytics](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/analytics.md)
+- [Poster Manager](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/postermanager.md)
+- [Schedules](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/schedules.md)
+- [Preview](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/preview.md)
+- [Maintenance](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/maintenance.md)
+- [Settings](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/settings.md)
+- [Diagnostics](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/diagnostics.md)
+- [About](https://github.com/MoritzGrossmann/aphrodite/blob/main/website/about.md)
 
 ## What Aphrodite Does
 
@@ -42,9 +42,9 @@ Generate and customize badges, posters, and visual elements with real-time previ
 Keep your system running smoothly with built-in diagnostic tools, cleanup utilities, and health monitoring.
 
 <div align="center">
-<img src="https://github.com/jackkerouac/aphrodite/blob/main/example01.png" alt="Example 1" width="400"/>
+<img src="https://github.com/MoritzGrossmann/aphrodite/blob/main/example01.png" alt="Example 1" width="400"/>
 <br />
-<img src="https://github.com/jackkerouac/aphrodite/blob/main/example02.png" alt="Example 2" width="400"/>
+<img src="https://github.com/MoritzGrossmann/aphrodite/blob/main/example02.png" alt="Example 2" width="400"/>
 </div>
 
 ## Core Features
