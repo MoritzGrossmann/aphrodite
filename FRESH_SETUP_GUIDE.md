@@ -163,7 +163,7 @@ docker-compose exec postgres psql -U aphrodite -d aphrodite -c "SELECT 1"
 
 ### Jellyfin Connection Fails
 1. Verify Jellyfin URL is accessible: `curl http://your-jellyfin:8096/System/Info`
-2. Test API key in browser: `http://your-jellyfin:8096/System/Info?api_key=your-key`
+2. Test API key in browser: `http://your-jellyfin:8096/System/Info?ApiKey=your-key`
 3. Use Diagnostics tool to test connection
 
 ### Worker Not Processing
