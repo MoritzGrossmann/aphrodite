@@ -21,8 +21,8 @@ jobs:
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
       - name: Test
         run: |
-          docker run --rm -v "$PWD/api/tests_livetv:/tests:ro" --entrypoint sh ghcr.io/moritzgrossmann/aphrodite:livetv \
-            -c 'python /tests/smoke_image.py && cd /tmp && python -m pytest -q -p no:cacheprovider /tests/test_service.py'
+          docker run --rm -v "$PWD/api/tests_livetv:/app/api/tests_livetv:ro" --entrypoint sh ghcr.io/moritzgrossmann/aphrodite:livetv \
+            -c 'python /app/api/tests_livetv/smoke_image.py && cd /tmp && python -m pytest -q -p no:cacheprovider -c /dev/null --rootdir=/tmp /app/api/tests_livetv/test_service.py'
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
